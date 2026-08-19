@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarah Ótica — Enxergar bem é viver melhor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --marrom-noite: #1c1108;
+    --marrom: #3b2414;
+    --marrom-claro: #6b4429;
+    --ambar: #d99a2b;
+    --ambar-escuro: #b3781a;
+    --laranja: #e6621c;
+    --amarelo: #f2bb2e;
+    --creme: #fbf1e0;
+    --creme-2: #f4e4c8;
+    --texto-claro: #f7ead2;
+    --sombra: rgba(28,17,8,0.35);
+    --serif: 'Fraunces', serif;
+    --sans: 'Work Sans', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: var(--sans);
+    background: var(--creme);
+    color: var(--marrom-noite);
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  section{position:relative;}
+  .eyebrow{
+    font-family: var(--sans);
+    font-size:.75rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-weight:600;
+    opacity:.7;
+    display:flex;
+    align-items:center;
+    gap:.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;height:1px;
+    background:currentColor;
+    opacity:.6;
+  }
+  .container{
+    width:min(1180px, 92%);
+    margin:0 auto;
+  }
+
+  /* ---------- lens mark (signature motif) ---------- */
+  .lens-mark{display:inline-flex; align-items:center; gap:-6px;}
+  .lens-mark svg{display:block;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 22px clamp(20px, 5vw, 64px);
+    transition: background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  .nav.scrolled{
+    background: rgba(28,17,8,0.92);
+    backdrop-filter: blur(8px);
+    padding: 14px clamp(20px, 5vw, 64px);
+    box-shadow: 0 8px 30px var(--sombra);
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--serif);
+    font-weight:600;
+    font-size:1.25rem;
+    color: var(--texto-claro);
+    letter-spacing:.01em;
+  }
+  .nav-links{
+    display:flex; gap:clamp(18px, 3vw, 40px);
+    font-size:.88rem;
+    font-weight:500;
+    letter-spacing:.02em;
+  }
+  .nav-links a{
+    color: var(--creme-2);
+    opacity:.85;
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0; height:1.5px;
+    background: var(--amarelo);
+    transition: width .3s ease;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 60% 45% at 22% 18%, rgba(230,98,28,0.35), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 82% 78%, rgba(217,154,43,0.30), transparent 60%),
+      linear-gradient(180deg, #241609 0%, #1c1108 55%, #170d06 100%);
+    color: var(--texto-claro);
+    padding: 140px 24px 100px;
+    overflow:hidden;
+  }
+  .hero-inner{max-width: 880px; display:flex; flex-direction:column; align-items:center; gap:26px;}
+  .hero .eyebrow{color: var(--amarelo); justify-content:center;}
+  .hero .eyebrow::before{background: var(--amarelo);}
+  .hero h1{
+    font-family: var(--serif);
+    font-weight:600;
+    font-size: clamp(2.3rem, 6vw, 4.4rem);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    filter: blur(14px);
+    opacity:0;
+    transform: translateY(8px) scale(1.015);
+    transition: filter 1.5s cubic-bezier(.2,.7,.2,1), opacity 1.1s ease, transform 1.5s cubic-bezier(.2,.7,.2,1);
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--ambar);
+    font-weight:500;
+  }
+  .hero.in-focus h1{
+    filter: blur(0);
+    opacity:1;
+    transform: translateY(0) scale(1);
+  }
+  .hero p.lede{
+    font-size: clamp(1rem, 1.6vw, 1.18rem);
+    color: var(--creme-2);
+    line-height:1.65;
+    max-width: 560px;
+    opacity:.88;
+  }
+  .hero-actions{
+    display:flex; gap:16px; margin-top:8px; flex-wrap:wrap; justify-content:center;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 15px 30px;
+    border-radius: 999px;
+    font-size:.92rem;
+    font-weight:600;
+    letter-spacing:.01em;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--amarelo), var(--laranja));
+    color: #201304;
+    box-shadow: 0 10px 30px rgba(230,98,28,0.35);
+  }
+  .btn-primary:hover{transform: translateY(-2px); box-shadow: 0 14px 34px rgba(230,98,28,0.45);}
+  .btn-ghost{
+    border-color: rgba(247,234,210,0.35);
+    color: var(--texto-claro);
+  }
+  .btn-ghost:hover{ border-color: var(--amarelo); color: var(--amarelo); }
+
+  .scroll-cue{
+    margin-top:56px;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    color: var(--creme-2);
+    opacity:.75;
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+  .scroll-cue .chev{
+    width:18px; height:18px;
+    border-right:1.5px solid var(--amarelo);
+    border-bottom:1.5px solid var(--amarelo);
+    transform: rotate(45deg);
+    animation: bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform: rotate(45deg) translate(0,0); }
+    50%{ transform: rotate(45deg) translate(4px,4px); }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  .section{ padding: 120px 0; }
+  .section-head{
+    display:flex; flex-direction:column; gap:16px;
+    max-width: 620px;
+    margin-bottom: 64px;
+  }
+  .section-head h2{
+    font-family: var(--serif);
+    font-weight:600;
+    font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+    line-height:1.15;
+  }
+  .reveal{
+    opacity:0; transform: translateY(28px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.is-visible{ opacity:1; transform: translateY(0); }
+
+  /* ---------- PRODUTOS ---------- */
+  #produtos{ background: var(--creme); }
+  .produtos-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .produto-card{
+    background: #fff8ec;
+    border: 1px solid rgba(59,36,20,0.08);
+    border-radius: 22px;
+    padding: 34px 26px 28px;
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .produto-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(59,36,20,0.14);
+    border-color: rgba(217,154,43,0.4);
+  }
+  .produto-visor{
+    width:100%; height:118px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .produto-card h3{
+    font-family: var(--serif);
+    font-size:1.18rem;
+    font-weight:600;
+  }
+  .produto-card .categoria{
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    opacity:.55;
+    font-weight:600;
+  }
+  .produto-card .preco{
+    font-family: var(--serif);
+    font-size:1.15rem;
+    color: var(--ambar-escuro);
+    font-weight:600;
+    margin-top:2px;
+  }
+  .produtos-cta{
+    margin-top:56px; display:flex; justify-content:center;
+  }
+  .btn-outline{
+    padding: 14px 32px;
+    border-radius:999px;
+    border:1.5px solid var(--marrom);
+    font-weight:600; font-size:.9rem;
+    color:var(--marrom);
+    transition: all .3s ease;
+  }
+  .btn-outline:hover{ background: var(--marrom); color: var(--creme); }
+
+  /* ---------- QUEM SOMOS ---------- */
+  #quem-somos{
+    background: linear-gradient(180deg, #221407, #1a0f06);
+    color: var(--texto-claro);
+  }
+  #quem-somos .eyebrow, #quem-somos .eyebrow::before{ color: var(--amarelo); }
+  .qs-grid{
+    display:grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 72px;
+    align-items:center;
+  }
+  .qs-visual{
+    position:relative;
+    aspect-ratio: 4/5;
+    border-radius: 28px;
+    background: linear-gradient(160deg, rgba(217,154,43,0.18), rgba(230,98,28,0.08));
+    border: 1px solid rgba(247,234,210,0.12);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .qs-text p{
+    font-size: 1.02rem;
+    line-height:1.8;
+    color: var(--creme-2);
+    opacity:.9;
+    margin-bottom: 18px;
+    max-width: 540px;
+  }
+  .qs-stats{
+    display:grid; grid-template-columns: repeat(3,1fr);
+    gap: 28px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(247,234,210,0.14);
+  }
+  .qs-stats .num{
+    font-family: var(--serif);
+    font-size: 2.1rem;
+    font-weight:600;
+    color: var(--amarelo);
+  }
+  .qs-stats .label{
+    font-size:.8rem;
+    color: var(--creme-2);
+    opacity:.75;
+    margin-top:4px;
+  }
+
+  /* ---------- ONDE ESTAMOS ---------- */
+  #onde-estamos{
+    background: linear-gradient(150deg, var(--amarelo) 0%, var(--ambar) 45%, var(--laranja) 100%);
+    color: #241304;
+  }
+  #onde-estamos .eyebrow, #onde-estamos .eyebrow::before{ color: #3a1e05; }
+  .oe-grid{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items:stretch;
+  }
+  .oe-card{
+    background: rgba(255,248,232,0.85);
+    border-radius: 24px;
+    padding: 40px;
+    display:flex; flex-direction:column; gap:26px;
+    box-shadow: 0 20px 50px rgba(59,36,20,0.18);
+  }
+  .oe-row{ display:flex; gap:16px; align-items:flex-start; }
+  .oe-row .ico{ flex-shrink:0; margin-top:2px; }
+  .oe-row h4{ font-size:.95rem; font-weight:700; margin-bottom:4px; }
+  .oe-row p{ font-size:.92rem; opacity:.85; line-height:1.6; }
+  .oe-map{
+    position:relative;
+    border-radius: 24px;
+    overflow:hidden;
+    background: #2a1a0c;
+    min-height: 320px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .oe-map svg{ width:100%; height:100%; }
+
+  /* ---------- FEEDBACKS ---------- */
+  #feedbacks{ background: var(--creme); }
+  .fb-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+  }
+  .fb-card{
+    background:#fff8ec;
+    border-radius: 22px;
+    padding: 32px 28px;
+    border: 1px solid rgba(59,36,20,0.08);
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .fb-stars{ color: var(--laranja); font-size:.95rem; letter-spacing:.15em; }
+  .fb-quote{ font-size:.98rem; line-height:1.7; opacity:.88; }
+  .fb-person{ display:flex; align-items:center; gap:12px; margin-top:auto; }
+  .fb-avatar{
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--serif); font-weight:600; color:#fff; font-size:1rem;
+  }
+  .fb-person .nome{ font-weight:600; font-size:.9rem; }
+  .fb-person .sub{ font-size:.76rem; opacity:.6; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background: var(--marrom-noite);
+    color: var(--creme-2);
+    padding: 60px 0 30px;
+  }
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(247,234,210,0.12);
+  }
+  .footer-links{ display:flex; gap:34px; font-size:.88rem; }
+  .footer-links a{ opacity:.75; }
+  .footer-links a:hover{ opacity:1; color: var(--amarelo); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    padding-top: 24px;
+    font-size:.78rem; opacity:.55;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 880px){
+    .nav-links{ display:none; }
+    .qs-grid, .oe-grid{ grid-template-columns: 1fr; }
+    .qs-visual{ aspect-ratio: 16/9; }
+    .produtos-grid{ grid-template-columns: repeat(2, 1fr); }
+    .fb-grid{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px){
+    .produtos-grid{ grid-template-columns: 1fr; }
+    .qs-stats{ grid-template-columns: 1fr 1fr; }
+    .section{ padding: 88px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    .hero h1{ filter:none; opacity:1; transform:none; }
+    .reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#topo" class="brand">
+    <span class="lens-mark">
+      <svg width="34" height="20" viewBox="0 0 34 20" fill="none">
+        <circle cx="9" cy="10" r="8.3" stroke="#f2bb2e" stroke-width="2"/>
+        <circle cx="25" cy="10" r="8.3" stroke="#e6621c" stroke-width="2"/>
+        <line x1="16.6" y1="10" x2="17.4" y2="10" stroke="#f2bb2e" stroke-width="2"/>
+      </svg>
+    </span>
+    Sarah Ótica
+  </a>
+  <div class="nav-links">
+    <a href="#produtos">Produtos</a>
+    <a href="#quem-somos">Quem Somos</a>
+    <a href="#onde-estamos">Onde Estamos</a>
+    <a href="#feedbacks">Feedbacks</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="hero-inner">
+    <span class="eyebrow">Sarah Ótica</span>
+    <h1>O mundo fica mais bonito<br>quando você vê com <em>clareza</em>.</h1>
+    <p class="lede">Armações selecionadas, lentes sob medida e um atendimento que enxerga cada detalhe do seu rosto — e da sua rotina. Bem-vindo à Sarah Ótica.</p>
+    <div class="hero-actions">
+      <a href="#produtos" class="btn btn-primary">Ver produtos</a>
+      <a href="#quem-somos" class="btn btn-ghost">Conhecer a ótica</a>
+    </div>
+    <div class="scroll-cue">
+      <span>role para descobrir</span>
+      <span class="chev"></span>
+    </div>
+  </div>
+</header>
+
+<section id="produtos" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Coleção</span>
+      <h2>Armações que combinam com você</h2>
+    </div>
+
+    <div class="produtos-grid">
+
+      <div class="produto-card reveal">
+        <div class="produto-visor">
+          <svg width="118" height="60" viewBox="0 0 118 60" fill="none">
+            <circle cx="34" cy="30" r="27" stroke="#d99a2b" stroke-width="4"/>
+            <circle cx="84" cy="30" r="27" stroke="#d99a2b" stroke-width="4"/>
+            <path d="M61 26 Q59 30 61 34" stroke="#d99a2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="categoria">Acetato · Redonda</span>
+        <h3>Modelo Âmbar</h3>
+        <span class="preco">R$ 349</span>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="produto-visor">
+          <svg width="118" height="60" viewBox="0 0 118 60" fill="none">
+            <path d="M8 24 L34 16 L60 24 L60 34 L34 42 L8 34 Z" stroke="#e6621c" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+            <path d="M60 24 L86 16 L112 24 L112 34 L86 42 L60 34 Z" stroke="#e6621c" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="categoria">Metal · Aviador</span>
+        <h3>Modelo Laranja</h3>
+        <span class="preco">R$ 429</span>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="produto-visor">
+          <svg width="118" height="60" viewBox="0 0 118 60" fill="none">
+            <rect x="8" y="12" width="46" height="34" rx="10" stroke="#6b4429" stroke-width="4"/>
+            <rect x="64" y="12" width="46" height="34" rx="10" stroke="#6b4429" stroke-width="4"/>
+            <line x1="54" y1="29" x2="64" y2="29" stroke="#6b4429" stroke-width="4"/>
+          </svg>
+        </div>
+        <span class="categoria">Acetato · Retangular</span>
+        <h3>Modelo Marrom Clássico</h3>
+        <span class="preco">R$ 289</span>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="produto-visor">
+          <svg width="118" height="60" viewBox="0 0 118 60" fill="none">
+            <path d="M8 34 C8 16 34 10 34 26 C34 10 60 16 60 34 C60 40 8 40 8 34Z" stroke="#f2bb2e" stroke-width="3.5" fill="none"/>
+            <path d="M60 34 C60 16 86 10 86 26 C86 10 112 16 112 34 C112 40 60 40 60 34Z" stroke="#f2bb2e" stroke-width="3.5" fill="none"/>
+          </svg>
+        </div>
+        <span class="categoria">Acetato · Gatinho</span>
+        <h3>Modelo Dourado</h3>
+        <span class="preco">R$ 399</span>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="produto-visor">
+          <svg width="118" height="60" viewBox="0 0 118 60" fill="none">
+            <circle cx="34" cy="30" r="27" fill="#3b2414" opacity="0.85"/>
+            <circle cx="84" cy="30" r="27" fill="#3b2414" opacity="0.85"/>
+            <path d="M61 26 Q59 30 61 34" stroke="#3b2414" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="categoria">Sol · Polarizada</span>
+        <h3>Lente de Sol Polarizada</h3>
+        <span class="preco">R$ 259</span>
+      </div>
+
+      <div class="produto-card reveal">
+        <div class="produto-visor">
+          <svg width="118" height="60" viewBox="0 0 118 60" fill="none">
+            <circle cx="34" cy="30" r="27" stroke="#e6621c" stroke-width="4"/>
+            <circle cx="34" cy="30" r="14" stroke="#f2bb2e" stroke-width="2.5"/>
+            <circle cx="84" cy="30" r="27" stroke="#e6621c" stroke-width="4"/>
+            <circle cx="84" cy="30" r="14" stroke="#f2bb2e" stroke-width="2.5"/>
+            <path d="M61 26 Q59 30 61 34" stroke="#e6621c" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="categoria">Lentes · Multifocal</span>
+        <h3>Lente Multifocal Premium</h3>
+        <span class="preco">R$ 599</span>
+      </div>
+
+    </div>
+
+    <div class="produtos-cta reveal">
+      <a href="#onde-estamos" class="btn-outline">Agendar um horário na loja</a>
+    </div>
+  </div>
+</section>
+
+<section id="quem-somos" class="section">
+  <div class="container qs-grid">
+    <div class="qs-visual reveal">
+      <svg width="72%" viewBox="0 0 200 140" fill="none">
+        <circle cx="62" cy="70" r="52" stroke="#f2bb2e" stroke-width="5" opacity="0.9"/>
+        <circle cx="150" cy="70" r="52" stroke="#e6621c" stroke-width="5" opacity="0.9"/>
+        <path d="M108 62 Q102 70 108 78" stroke="#d99a2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="qs-text">
+      <div class="section-head reveal" style="margin-bottom:24px;">
+        <span class="eyebrow">Nossa história</span>
+        <h2>Uma ótica de bairro, com olhar de família</h2>
+      </div>
+      <p class="reveal">A Sarah Ótica nasceu de um jeito simples de cuidar das pessoas: ouvir antes de indicar. Começamos em um pequeno balcão e, com o tempo, viramos referência para quem busca óculos que combinam bem-estar visual com identidade.</p>
+      <p class="reveal">Hoje seguimos com a mesma essência — exames cuidadosos, armações escolhidas a dedo e uma equipe que trata cada cliente pelo nome, não pelo número da receita.</p>
+      <div class="qs-stats reveal">
+        <div>
+          <div class="num">14</div>
+          <div class="label">anos de história</div>
+        </div>
+        <div>
+          <div class="num">8 mil+</div>
+          <div class="label">clientes atendidos</div>
+        </div>
+        <div>
+          <div class="num">30+</div>
+          <div class="label">marcas parceiras</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="onde-estamos" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Visite a loja</span>
+      <h2>Onde estamos</h2>
+    </div>
+
+    <div class="oe-grid">
+      <div class="oe-card reveal">
+        <div class="oe-row">
+          <span class="ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7.2 7-12.5A7 7 0 1 0 5 9.5C5 14.8 12 22 12 22Z" stroke="#3b2414" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.6" stroke="#3b2414" stroke-width="1.8"/></svg>
+          </span>
+          <div>
+            <h4>Endereço</h4>
+            <p>Rua das Acácias, 482 — Jardim Primavera<br>São Paulo, SP — CEP 04567-000</p>
+          </div>
+        </div>
+        <div class="oe-row">
+          <span class="ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#3b2414" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="#3b2414" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <h4>Horário de funcionamento</h4>
+            <p>Segunda a sexta — 9h às 19h<br>Sábado — 9h às 14h</p>
+          </div>
+        </div>
+        <div class="oe-row">
+          <span class="ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2C10 22 2 14 2 7a2 2 0 0 1 2-2Z" stroke="#3b2414" stroke-width="1.8"/></svg>
+          </span>
+          <div>
+            <h4>Contato</h4>
+            <p>(11) 4002-8922 · WhatsApp (11) 98811-2234<br>@saraheotica</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="oe-map reveal">
+        <svg viewBox="0 0 320 300" width="100%" height="100%">
+          <rect width="320" height="300" fill="#241608"/>
+          <g stroke="#5a3a20" stroke-width="2" opacity="0.6">
+            <line x1="0" y1="60" x2="320" y2="60"/>
+            <line x1="0" y1="150" x2="320" y2="150"/>
+            <line x1="0" y1="230" x2="320" y2="230"/>
+            <line x1="80" y1="0" x2="80" y2="300"/>
+            <line x1="220" y1="0" x2="220" y2="300"/>
+          </g>
+          <line x1="0" y1="120" x2="320" y2="120" stroke="#8a5a2d" stroke-width="6" opacity="0.5"/>
+          <circle cx="170" cy="118" r="10" fill="#f2bb2e"/>
+          <path d="M170 100 C182 100 190 110 190 122 C190 138 170 158 170 158 C170 158 150 138 150 122 C150 110 158 100 170 100Z" fill="#e6621c"/>
+          <circle cx="170" cy="120" r="6" fill="#241608"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="feedbacks" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Depoimentos</span>
+      <h2>Quem usa, recomenda</h2>
+    </div>
+
+    <div class="fb-grid">
+      <div class="fb-card reveal">
+        <span class="fb-stars">★★★★★</span>
+        <p class="fb-quote">Fiz o exame e escolhi a armação no mesmo dia. A equipe teve paciência para eu experimentar uns dez modelos até achar o certo.</p>
+        <div class="fb-person">
+          <span class="fb-avatar" style="background: var(--ambar-escuro);">M</span>
+          <div>
+            <div class="nome">Marina T.</div>
+            <div class="sub">Cliente desde 2022</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-card reveal">
+        <span class="fb-stars">★★★★★</span>
+        <p class="fb-quote">Troquei de multifocal depois de anos sofrendo com adaptação em outras óticas. Aqui o ajuste foi certeiro logo de início.</p>
+        <div class="fb-person">
+          <span class="fb-avatar" style="background: var(--laranja);">R</span>
+          <div>
+            <div class="nome">Rogério A.</div>
+            <div class="sub">Cliente desde 2019</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-card reveal">
+        <span class="fb-stars">★★★★★</span>
+        <p class="fb-quote">Levei meus dois filhos para o primeiro óculos e a atenção com as crianças foi incrível. Já virou ótica da família toda.</p>
+        <div class="fb-person">
+          <span class="fb-avatar" style="background: var(--marrom-claro);">C</span>
+          <div>
+            <div class="nome">Carla S.</div>
+            <div class="sub">Cliente desde 2023</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <a href="#topo" class="brand" style="color: var(--texto-claro);">
+        <span class="lens-mark">
+          <svg width="34" height="20" viewBox="0 0 34 20" fill="none">
+            <circle cx="9" cy="10" r="8.3" stroke="#f2bb2e" stroke-width="2"/>
+            <circle cx="25" cy="10" r="8.3" stroke="#e6621c" stroke-width="2"/>
+            <line x1="16.6" y1="10" x2="17.4" y2="10" stroke="#f2bb2e" stroke-width="2"/>
+          </svg>
+        </span>
+        Sarah Ótica
+      </a>
+      <div class="footer-links">
+        <a href="#produtos">Produtos</a>
+        <a href="#quem-somos">Quem Somos</a>
+        <a href="#onde-estamos">Onde Estamos</a>
+        <a href="#feedbacks">Feedbacks</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sarah Ótica. Todos os direitos reservados.</span>
+      <span>Rua das Acácias, 482 — São Paulo, SP</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav solid on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hero blur -> focus
+  const hero = document.querySelector('.hero');
+  requestAnimationFrame(() => {
+    setTimeout(() => hero.classList.add('in-focus'), 250);
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
